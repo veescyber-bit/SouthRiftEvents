@@ -9,12 +9,38 @@
     <span id="user-email"></span>
     <button onclick="logoutUser()">Logout</button>
 </div></header><section class="hero"><small>KERICH0 · BOMET · NAROK & NEARBY</small><h1>Find your next great moment.</h1><p>Discover published events across the South Rift.</p></section><main class="wrap"><div class="filters"><input id="q" placeholder="Search event or venue"><select id="area"><option value="all">All South Rift</option><option>Kericho</option><option>Bomet</option><option>Narok</option><option>Sotik</option><option>Litein</option><option>Other</option></select><input id="month" type="month"></div><div id="grid" class="grid"></div><p id="empty" class="empty" hidden>No published events match your filters.</p><p class="note">Confirm event dates, prices and availability with organisers.</p></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const grid=document.getElementById('grid');let events=[];
+<div id="auth-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+
+    <div style="background:white; padding:25px; border-radius:12px; width:100%; max-width:400px; color:#222;">
+
+        <button onclick="closeAuth()" style="float:right; border:none; background:none; font-size:22px; cursor:pointer;">✕</button>
+
+        <h2 id="auth-title">Login</h2>
+
+        <form id="auth-form">
+
+            <input type="email" id="auth-email" placeholder="Your email address" required style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+            <input type="password" id="auth-password" placeholder="Password (minimum 6 characters)" required minlength="6" style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
+
+            <button type="submit" id="auth-submit" style="width:100%; padding:12px; background:#166534; color:white; border:none; border-radius:6px; margin-top:10px; cursor:pointer;">Login</button>
+
+        </form>
+
+        <p id="auth-message" style="margin-top:15px;"></p>
+
+        <p style="text-align:center;">
+            <span id="auth-switch-text">Don't have an account?</span>
+            <button id="auth-switch" onclick="switchAuth()" style="border:none; background:none; color:#166534; cursor:pointer; font-weight:bold;">Sign Up</button>
+        </p>
+
+    </div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+const grid=document.getElementById('grid');let events=[];let db;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Date TBC'}
 function draw(){let q=document.getElementById('q').value.toLowerCase(),a=document.getElementById('area').value,m=document.getElementById('month').value;let list=events.filter(e=>(e.title+' '+e.area+' '+e.venue).toLowerCase().includes(q)&&(a==='all'||e.area===a)&&(!m||e.event_date.startsWith(m)));grid.innerHTML=list.map(e=>`<article class="card"><div class="banner">📍 <span class="tag">${esc(e.category)}</span></div><div class="body"><h3>${esc(e.title)}</h3><div class="meta">📍 ${esc(e.venue)}, ${esc(e.area)}<br>📅 ${fmt(e.event_date)}${e.end_date&&e.end_date!==e.event_date?' – '+fmt(e.end_date):''}<br>${esc(e.description||'')}</div><div class="price">${e.price===null?'Price to be confirmed':'KSH '+Number(e.price).toLocaleString('en-KE')}</div>${e.event_url?`<p><a href="${esc(e.event_url)}" target="_blank" rel="noopener">Event / tickets</a></p>`:''}</div></article>`).join('');document.getElementById('empty').hidden=list.length>0}
-async function start(){if(!window.SUPABASE_URL||SUPABASE_URL.includes('PASTE_')){grid.innerHTML='<div class="empty">Configure Supabase in config.js to load live events.</div>';return}const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await db.from('events').select('id,title,category,area,venue,event_date,end_date,price,description,event_url,status').eq('status','Published').order('event_date');if(error){grid.innerHTML='<div class="empty">Could not load events. Check the Supabase setup.</div>';return}events=data||[];draw()}
+async function start(){if(!window.SUPABASE_URL||SUPABASE_URL.includes('PASTE_')){grid.innerHTML='<div class="empty">Configure Supabase in config.js to load live events.</div>';return}db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await db.from('events').select('id,title,category,area,venue,event_date,end_date,price,description,event_url,status').eq('status','Published').order('event_date');if(error){grid.innerHTML='<div class="empty">Could not load events. Check the Supabase setup.</div>';return}events=data||[];draw()}
 ['q','area','month'].forEach(id=>document.getElementById(id).addEventListener(id==='q'?'input':'change',draw));start();
 // SOUTH RIFT EVENTS - USER AUTHENTICATION
 
@@ -126,30 +152,4 @@ db.auth.getSession().then(({ data, error }) => {
 
 db.auth.onAuthStateChange((event, session) => {
     updateUserDisplay(session?.user || null);
-});</script><div id="auth-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; padding:20px;">
-
-    <div style="background:white; padding:25px; border-radius:12px; width:100%; max-width:400px; color:#222;">
-
-        <button onclick="closeAuth()" style="float:right; border:none; background:none; font-size:22px; cursor:pointer;">✕</button>
-
-        <h2 id="auth-title">Login</h2>
-
-        <form id="auth-form">
-
-            <input type="email" id="auth-email" placeholder="Your email address" required style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
-
-            <input type="password" id="auth-password" placeholder="Password (minimum 6 characters)" required minlength="6" style="width:100%; padding:12px; margin:8px 0; box-sizing:border-box;">
-
-            <button type="submit" id="auth-submit" style="width:100%; padding:12px; background:#166534; color:white; border:none; border-radius:6px; margin-top:10px; cursor:pointer;">Login</button>
-
-        </form>
-
-        <p id="auth-message" style="margin-top:15px;"></p>
-
-        <p style="text-align:center;">
-            <span id="auth-switch-text">Don't have an account?</span>
-            <button id="auth-switch" onclick="switchAuth()" style="border:none; background:none; color:#166534; cursor:pointer; font-weight:bold;">Sign Up</button>
-        </p>
-
-    </div>
-</div></body></html>
+});</script></body></html>
