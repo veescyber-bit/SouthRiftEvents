@@ -12,7 +12,7 @@
 
 body {
     margin: 0;
-    font: 16px Arial;
+    font: 16px Arial, sans-serif;
     background: #f5f7f2;
     color: #17251d;
 }
@@ -139,7 +139,7 @@ header span {
     margin: 20px 0;
 }
 
-/* WHATSAPP SHARE BUTTON */
+/* WHATSAPP EVENT SHARE */
 
 .whatsapp-share-btn {
     background: #25D366;
@@ -158,6 +158,90 @@ header span {
 .whatsapp-share-btn:hover {
     background: #128C7E;
     transform: translateY(-2px);
+}
+
+/* SOCIAL MEDIA SECTION */
+
+.social-section {
+    background: white;
+    margin: 30px auto;
+    padding: 30px 20px;
+    max-width: 1100px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #e0e8df;
+}
+
+.social-section h2 {
+    color: #124c37;
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.social-section p {
+    color: #66756b;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+    min-width: 220px;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.whatsapp-channel {
+    background: #25D366;
+}
+
+.x-social {
+    background: #000000;
+}
+
+/* FOOTER */
+
+footer {
+    background: #124c37;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+footer .footer-brand {
+    color: #f0c56b;
+    font-weight: bold;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 /* AUTH MODAL */
@@ -193,6 +277,8 @@ header span {
     cursor: pointer;
 }
 
+/* MOBILE */
+
 @media(max-width:760px) {
     .grid {
         grid-template-columns: repeat(2,1fr);
@@ -202,6 +288,20 @@ header span {
 @media(max-width:520px) {
     .grid {
         grid-template-columns: 1fr;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .hero {
+        padding: 30px 5%;
     }
 }
 </style>
@@ -228,7 +328,10 @@ header span {
 
     <h1>Find your next great moment.</h1>
 
-    <p>Discover published events across the South Rift.</p>
+    <p>
+        Discover concerts, parties, festivals, sports,
+        church gatherings and other events across the South Rift.
+    </p>
 </section>
 
 <main class="wrap">
@@ -262,6 +365,81 @@ header span {
     </p>
 
 </main>
+
+<!-- SOCIAL MEDIA FOLLOW SECTION -->
+
+<section class="social-section">
+
+    <h2>Stay Connected With Us! 🎉</h2>
+
+    <p>
+        Never miss an exciting event in the South Rift.
+        Follow us on social media for the latest events,
+        announcements, updates and entertainment.
+    </p>
+
+    <div class="social-buttons">
+
+        <a
+            class="social-btn whatsapp-channel"
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            🟢 Follow Our WhatsApp Channel
+
+        </a>
+
+        <a
+            class="social-btn x-social"
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            𝕏 Follow Us on X (Twitter)
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="footer-brand">
+        South Rift Events 🇰🇪
+    </p>
+
+    <p>
+        Find your next great moment.
+    </p>
+
+    <p>
+        Kericho · Bomet · Narok · Sotik · Litein & Beyond
+    </p>
+
+    <p>
+        Follow us:
+        <a href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+           target="_blank"
+           rel="noopener noreferrer">
+           WhatsApp
+        </a>
+        |
+        <a href="https://x.com/kipk0r"
+           target="_blank"
+           rel="noopener noreferrer">
+           X (Twitter)
+        </a>
+    </p>
+
+    <p style="font-size:12px;margin-top:18px;">
+        © 2026 South Rift Events. All rights reserved.
+    </p>
+
+</footer>
 
 <!-- LOGIN / SIGNUP MODAL -->
 
@@ -357,7 +535,7 @@ function fmt(d) {
 }
 
 
-/* WHATSAPP SHARING */
+/* WHATSAPP EVENT SHARING */
 
 function shareEventWhatsApp(event) {
 
@@ -464,8 +642,6 @@ function draw() {
                     : ''
                 }
 
-                <!-- WHATSAPP BUTTON -->
-
                 <button
                     type="button"
                     class="whatsapp-share-btn"
@@ -485,7 +661,7 @@ function draw() {
 }
 
 
-/* WHATSAPP BUTTON CLICK */
+/* WHATSAPP EVENT BUTTON CLICK */
 
 grid.addEventListener('click', function(e) {
 
