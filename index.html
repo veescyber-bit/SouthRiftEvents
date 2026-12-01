@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>South Rift Events</title>
+
+<title>The Events Hub Kenya | Events Across Kenya</title>
+
+<meta name="description" content="Discover concerts, festivals, parties, sports, church events and entertainment across Kenya. Find your next great moment with The Events Hub Kenya.">
+
+<meta name="theme-color" content="#124c37">
 
 <style>
 * {
@@ -28,6 +33,10 @@ header span {
     color: #f0c56b;
 }
 
+.brand {
+    font-size: clamp(20px, 4vw, 28px);
+}
+
 #user-auth,
 #user-info {
     margin-top: 12px;
@@ -43,25 +52,57 @@ header span {
 }
 
 .hero {
-    padding: 40px 6%;
-    background: linear-gradient(120deg,#176b4d,#368b63);
+    padding: 50px 6%;
+    background: linear-gradient(120deg,#124c37,#368b63);
     color: white;
 }
 
+.hero small {
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #f0c56b;
+}
+
 .hero h1 {
-    font-size: clamp(30px,5vw,52px);
-    margin: 10px 0;
+    font-size: clamp(32px,6vw,58px);
+    margin: 15px 0;
+    line-height: 1.15;
 }
 
 .hero p {
-    line-height: 1.6;
-    max-width: 650px;
+    line-height: 1.7;
+    max-width: 700px;
+    font-size: 17px;
+}
+
+.hero-highlight {
+    color: #f0c56b;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #f0c56b;
+    color: #124c37;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .wrap {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 28px auto;
     padding: 0 18px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    color: #124c37;
+    margin-bottom: 8px;
 }
 
 .filters {
@@ -73,10 +114,12 @@ header span {
 
 .filters input,
 .filters select {
-    padding: 11px;
+    padding: 12px;
     border: 1px solid #d9e2da;
     border-radius: 8px;
     background: white;
+    min-width: 160px;
+    flex: 1;
 }
 
 .grid {
@@ -90,6 +133,12 @@ header span {
     border: 1px solid #e0e8df;
     border-radius: 13px;
     overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.07);
 }
 
 .banner {
@@ -104,12 +153,15 @@ header span {
 
 .body h3 {
     margin: 0 0 10px;
+    color: #124c37;
+    line-height: 1.4;
 }
 
 .meta {
     color: #66756b;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .price {
@@ -131,6 +183,7 @@ header span {
     background: white;
     border-radius: 10px;
     color: #6d7b72;
+    grid-column: 1/-1;
 }
 
 .note {
@@ -139,7 +192,7 @@ header span {
     margin: 20px 0;
 }
 
-/* WHATSAPP EVENT SHARE */
+/* EVENT BUTTONS */
 
 .whatsapp-share-btn {
     background: #25D366;
@@ -152,7 +205,7 @@ header span {
     width: 100%;
     margin-top: 12px;
     font-size: 15px;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .whatsapp-share-btn:hover {
@@ -160,13 +213,13 @@ header span {
     transform: translateY(-2px);
 }
 
-/* SOCIAL MEDIA SECTION */
+/* SOCIAL MEDIA */
 
 .social-section {
     background: white;
     margin: 30px auto;
-    padding: 30px 20px;
-    max-width: 1100px;
+    padding: 35px 20px;
+    max-width: 1200px;
     border-radius: 15px;
     text-align: center;
     border: 1px solid #e0e8df;
@@ -180,8 +233,11 @@ header span {
 
 .social-section p {
     color: #66756b;
-    line-height: 1.6;
+    line-height: 1.7;
     margin-bottom: 22px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .social-buttons {
@@ -198,13 +254,13 @@ header span {
     text-decoration: none;
     color: white;
     font-weight: bold;
-    transition: 0.2s;
+    transition: .2s;
     min-width: 220px;
 }
 
 .social-btn:hover {
     transform: translateY(-3px);
-    opacity: 0.9;
+    opacity: .9;
 }
 
 .whatsapp-channel {
@@ -212,7 +268,7 @@ header span {
 }
 
 .x-social {
-    background: #000000;
+    background: #000;
 }
 
 /* FOOTER */
@@ -221,18 +277,19 @@ footer {
     background: #124c37;
     color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 30px 15px;
     margin-top: 35px;
 }
 
 footer p {
     margin: 8px 0;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 footer .footer-brand {
     color: #f0c56b;
     font-weight: bold;
+    font-size: 22px;
 }
 
 footer a {
@@ -250,7 +307,7 @@ footer a:hover {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,.7);
     z-index: 9999;
     align-items: center;
     justify-content: center;
@@ -270,22 +327,25 @@ footer a:hover {
     width: 100%;
     padding: 12px;
     margin: 8px 0;
-    box-sizing: border-box;
 }
 
 .auth-box button {
     cursor: pointer;
 }
 
+#auth-message {
+    line-height: 1.6;
+}
+
 /* MOBILE */
 
-@media(max-width:760px) {
+@media(max-width:900px) {
     .grid {
         grid-template-columns: repeat(2,1fr);
     }
 }
 
-@media(max-width:520px) {
+@media(max-width:600px) {
     .grid {
         grid-template-columns: 1fr;
     }
@@ -301,7 +361,16 @@ footer a:hover {
     }
 
     .hero {
-        padding: 30px 5%;
+        padding: 35px 5%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
     }
 }
 </style>
@@ -309,8 +378,13 @@ footer a:hover {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-    South Rift <span>Events</span>
+
+    <div class="brand">
+        The Events <span>Hub Kenya 🇰🇪</span>
+    </div>
 
     <div id="user-auth">
         <button onclick="showAuth('login')">Login</button>
@@ -321,61 +395,158 @@ footer a:hover {
         <span id="user-email"></span>
         <button onclick="logoutUser()">Logout</button>
     </div>
+
 </header>
 
-<section class="hero">
-    <small>KERICHO · BOMET · NAROK & NEARBY</small>
 
-    <h1>Find your next great moment.</h1>
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <small>EVENTS · ENTERTAINMENT · EXPERIENCES · KENYA</small>
+
+    <h1>
+        Kenya's <span class="hero-highlight">Home of Events.</span>
+    </h1>
 
     <p>
-        Discover concerts, parties, festivals, sports,
-        church gatherings and other events across the South Rift.
+        Discover concerts, festivals, parties, sports,
+        church gatherings, cultural celebrations and exciting
+        experiences happening across Kenya.
+        Your next great moment starts here.
     </p>
+
+    <p>
+        <strong>Discover. Attend. Experience.</strong>
+    </p>
+
+    <a href="#events" class="hero-btn">
+        Explore Events 🇰🇪
+    </a>
+
 </section>
 
-<main class="wrap">
+
+<!-- EVENTS SECTION -->
+
+<main class="wrap" id="events">
+
+    <div class="section-title">
+
+        <h2>Discover Events Across Kenya 🎉</h2>
+
+        <p>
+            Find something exciting happening near you
+            or anywhere across the country.
+        </p>
+
+    </div>
+
+
+    <!-- FILTERS -->
 
     <div class="filters">
 
-        <input id="q" placeholder="Search event or venue">
+        <input
+            id="q"
+            type="search"
+            placeholder="Search events, venues or locations">
 
         <select id="area">
-            <option value="all">All South Rift</option>
-            <option>Kericho</option>
-            <option>Bomet</option>
-            <option>Narok</option>
-            <option>Sotik</option>
-            <option>Litein</option>
-            <option>Other</option>
+            <option value="all">All Kenya 🇰🇪</option>
+
+            <optgroup label="Counties">
+
+                <option value="Baringo">Baringo</option>
+                <option value="Bomet">Bomet</option>
+                <option value="Bungoma">Bungoma</option>
+                <option value="Busia">Busia</option>
+                <option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option>
+                <option value="Embu">Embu</option>
+                <option value="Garissa">Garissa</option>
+                <option value="Homa Bay">Homa Bay</option>
+                <option value="Isiolo">Isiolo</option>
+                <option value="Kajiado">Kajiado</option>
+                <option value="Kakamega">Kakamega</option>
+                <option value="Kericho">Kericho</option>
+                <option value="Kiambu">Kiambu</option>
+                <option value="Kilifi">Kilifi</option>
+                <option value="Kirinyaga">Kirinyaga</option>
+                <option value="Kisii">Kisii</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Kitui">Kitui</option>
+                <option value="Kwale">Kwale</option>
+                <option value="Laikipia">Laikipia</option>
+                <option value="Lamu">Lamu</option>
+                <option value="Machakos">Machakos</option>
+                <option value="Makueni">Makueni</option>
+                <option value="Mandera">Mandera</option>
+                <option value="Marsabit">Marsabit</option>
+                <option value="Meru">Meru</option>
+                <option value="Migori">Migori</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Murang'a">Murang'a</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Nandi">Nandi</option>
+                <option value="Narok">Narok</option>
+                <option value="Nyamira">Nyamira</option>
+                <option value="Nyandarua">Nyandarua</option>
+                <option value="Nyeri">Nyeri</option>
+                <option value="Samburu">Samburu</option>
+                <option value="Siaya">Siaya</option>
+                <option value="Taita-Taveta">Taita-Taveta</option>
+                <option value="Tana River">Tana River</option>
+                <option value="Tharaka-Nithi">Tharaka-Nithi</option>
+                <option value="Trans Nzoia">Trans Nzoia</option>
+                <option value="Turkana">Turkana</option>
+                <option value="Uasin Gishu">Uasin Gishu</option>
+                <option value="Vihiga">Vihiga</option>
+                <option value="Wajir">Wajir</option>
+                <option value="West Pokot">West Pokot</option>
+
+            </optgroup>
+
+            <optgroup label="Other event locations" id="other-areas">
+            </optgroup>
+
         </select>
 
-        <input id="month" type="month">
+        <input
+            id="month"
+            type="month">
 
     </div>
+
+
+    <!-- EVENT CARDS -->
 
     <div id="grid" class="grid"></div>
 
     <p id="empty" class="empty" hidden>
         No published events match your filters.
+        Try another county, month or search term.
     </p>
 
     <p class="note">
-        Confirm event dates, prices and availability with organisers.
+        Confirm event dates, prices, venue and availability
+        with the event organisers before making payments.
     </p>
 
 </main>
+
 
 <!-- SOCIAL MEDIA FOLLOW SECTION -->
 
 <section class="social-section">
 
-    <h2>Stay Connected With Us! 🎉</h2>
+    <h2>Stay Connected With The Events Hub Kenya! 🎉</h2>
 
     <p>
-        Never miss an exciting event in the South Rift.
-        Follow us on social media for the latest events,
-        announcements, updates and entertainment.
+        Never miss an exciting event!
+        Follow us for concerts, festivals, parties, sports,
+        entertainment, event announcements and updates
+        from across Kenya.
     </p>
 
     <div class="social-buttons">
@@ -396,7 +567,7 @@ footer a:hover {
             target="_blank"
             rel="noopener noreferrer">
 
-            𝕏 Follow Us on X (Twitter)
+            𝕏 Follow Us on X
 
         </a>
 
@@ -404,42 +575,54 @@ footer a:hover {
 
 </section>
 
+
 <!-- FOOTER -->
 
 <footer>
 
     <p class="footer-brand">
-        South Rift Events 🇰🇪
+        The Events Hub Kenya 🇰🇪
     </p>
 
     <p>
-        Find your next great moment.
+        Kenya's Home of Events.
     </p>
 
     <p>
-        Kericho · Bomet · Narok · Sotik · Litein & Beyond
+        Discover. Attend. Experience.
+    </p>
+
+    <p>
+        Events, Entertainment & Experiences — Nationwide.
     </p>
 
     <p>
         Follow us:
-        <a href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
-           target="_blank"
-           rel="noopener noreferrer">
-           WhatsApp
+
+        <a
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+            WhatsApp
         </a>
+
         |
-        <a href="https://x.com/kipk0r"
-           target="_blank"
-           rel="noopener noreferrer">
-           X (Twitter)
+
+        <a
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+            X
         </a>
+
     </p>
 
     <p style="font-size:12px;margin-top:18px;">
-        © 2026 South Rift Events. All rights reserved.
+        © 2026 The Events Hub Kenya. All rights reserved.
     </p>
 
 </footer>
+
 
 <!-- LOGIN / SIGNUP MODAL -->
 
@@ -447,7 +630,8 @@ footer a:hover {
 
     <div class="auth-box">
 
-        <button onclick="closeAuth()"
+        <button
+            onclick="closeAuth()"
             style="float:right;border:none;background:none;font-size:22px;">
             ✕
         </button>
@@ -499,10 +683,13 @@ footer a:hover {
 
 </div>
 
+
 <!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="config.js"></script>
+
 
 <script>
 
@@ -516,6 +703,7 @@ let authMode = "login";
 /* HELPERS */
 
 function esc(s) {
+
     return String(s ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;',
         '<': '&lt;',
@@ -523,15 +711,45 @@ function esc(s) {
         '"': '&quot;',
         "'": '&#39;'
     }[c]));
+
 }
 
+
 function fmt(d) {
+
     return d
         ? new Date(d + 'T00:00:00').toLocaleDateString(
             'en-GB',
-            {day:'numeric',month:'long',year:'numeric'}
+            {
+                day:'numeric',
+                month:'long',
+                year:'numeric'
+            }
         )
         : 'Date TBC';
+
+}
+
+
+function safeURL(url) {
+
+    if (!url) return '';
+
+    try {
+
+        const parsed = new URL(url);
+
+        if (
+            parsed.protocol === 'https:' ||
+            parsed.protocol === 'http:'
+        ) {
+            return parsed.href;
+        }
+
+    } catch (error) {}
+
+    return '';
+
 }
 
 
@@ -559,8 +777,11 @@ function shareEventWhatsApp(event) {
 
 ${event.description || ''}
 
-Discover more events on South Rift Events:
+Discover more events across Kenya on The Events Hub Kenya 🇰🇪:
 ${window.location.href}
+
+Kenya's Home of Events.
+Discover. Attend. Experience.
 
 Share and invite your friends!`;
 
@@ -568,6 +789,45 @@ Share and invite your friends!`;
         "https://wa.me/?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
+
+}
+
+
+/* POPULATE ADDITIONAL LOCATIONS FROM DATABASE */
+
+function populateAreas() {
+
+    const otherAreas = document.getElementById('other-areas');
+
+    const countyOptions = Array.from(
+        document.querySelectorAll('#area option')
+    ).map(option => option.value);
+
+    const known = new Set(
+        countyOptions.map(v => v.toLowerCase())
+    );
+
+    const uniqueAreas = [...new Set(
+        events.map(e => e.area).filter(Boolean)
+    )];
+
+    uniqueAreas.sort((a,b) => a.localeCompare(b));
+
+    uniqueAreas.forEach(area => {
+
+        if (!known.has(area.toLowerCase())) {
+
+            const option = document.createElement('option');
+
+            option.value = area;
+            option.textContent = area;
+
+            otherAreas.appendChild(option);
+
+        }
+
+    });
+
 }
 
 
@@ -575,28 +835,44 @@ Share and invite your friends!`;
 
 function draw() {
 
-    let q = document.getElementById('q').value.toLowerCase();
+    const q = document.getElementById('q').value.toLowerCase();
 
-    let a = document.getElementById('area').value;
+    const a = document.getElementById('area').value;
 
-    let m = document.getElementById('month').value;
+    const m = document.getElementById('month').value;
 
-    let list = events.filter(e =>
-        (e.title + ' ' + e.area + ' ' + e.venue)
-        .toLowerCase()
-        .includes(q) &&
+    const list = events.filter(e => {
 
-        (a === 'all' || e.area === a) &&
+        const searchable = [
+            e.title,
+            e.area,
+            e.venue,
+            e.category,
+            e.description
+        ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
 
-        (!m || e.event_date.startsWith(m))
-    );
+        return searchable.includes(q) &&
 
-    grid.innerHTML = list.map(e => `
+            (a === 'all' || e.area === a) &&
+
+            (!m || (e.event_date || '').startsWith(m));
+
+    });
+
+
+    grid.innerHTML = list.map(e => {
+
+        const eventLink = safeURL(e.event_url);
+
+        return `
 
         <article class="card">
 
             <div class="banner">
-                📍 <span class="tag">${esc(e.category)}</span>
+                🎉 <span class="tag">${esc(e.category || 'Event')}</span>
             </div>
 
             <div class="body">
@@ -605,13 +881,15 @@ function draw() {
 
                 <div class="meta">
 
-                    📍 ${esc(e.venue)}, ${esc(e.area)}
+                    📍 ${esc(e.venue || 'Venue TBC')},
+                    ${esc(e.area || 'Location TBC')}
 
                     <br>
 
                     📅 ${fmt(e.event_date)}
 
-                    ${e.end_date && e.end_date !== e.event_date
+                    ${
+                        e.end_date && e.end_date !== e.event_date
                         ? ' – ' + fmt(e.end_date)
                         : ''
                     }
@@ -624,19 +902,21 @@ function draw() {
 
                 <div class="price">
 
-                    ${e.price === null
+                    ${
+                        e.price === null || e.price === undefined
                         ? 'Price to be confirmed'
                         : 'KSH ' + Number(e.price).toLocaleString('en-KE')
                     }
 
                 </div>
 
-                ${e.event_url
+                ${
+                    eventLink
                     ? `<p>
-                        <a href="${esc(e.event_url)}"
+                        <a href="${esc(eventLink)}"
                            target="_blank"
-                           rel="noopener">
-                           Event / tickets
+                           rel="noopener noreferrer">
+                           🎟️ Event / Tickets
                         </a>
                        </p>`
                     : ''
@@ -647,7 +927,7 @@ function draw() {
                     class="whatsapp-share-btn"
                     data-event-id="${esc(e.id)}">
 
-                    🟢 Share on WhatsApp
+                    🟢 Share Event on WhatsApp
 
                 </button>
 
@@ -655,9 +935,12 @@ function draw() {
 
         </article>
 
-    `).join('');
+        `;
+
+    }).join('');
 
     document.getElementById('empty').hidden = list.length > 0;
+
 }
 
 
@@ -699,7 +982,8 @@ async function start() {
     if (
         !window.SUPABASE_URL ||
         !window.SUPABASE_ANON_KEY ||
-        SUPABASE_URL.includes('PASTE_')
+        String(window.SUPABASE_URL).includes('PASTE_') ||
+        String(window.SUPABASE_ANON_KEY).includes('PASTE_')
     ) {
 
         grid.innerHTML = `
@@ -709,18 +993,24 @@ async function start() {
         `;
 
         return;
+
     }
 
-    db = supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
+
+    db = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_ANON_KEY
     );
+
+
+    /* FETCH PUBLISHED EVENTS */
 
     const {data,error} = await db
         .from('events')
         .select('id,title,category,area,venue,event_date,end_date,price,description,event_url,status')
         .eq('status','Published')
         .order('event_date');
+
 
     if (error) {
 
@@ -733,11 +1023,16 @@ async function start() {
         console.error(error);
 
         return;
+
     }
+
 
     events = data || [];
 
+    populateAreas();
+
     draw();
+
 
     /* CHECK CURRENT LOGIN */
 
@@ -745,8 +1040,11 @@ async function start() {
         await db.auth.getSession();
 
     if (!sessionError) {
+
         updateUserDisplay(sessionData.session?.user || null);
+
     }
+
 
     /* WATCH LOGIN CHANGES */
 
@@ -771,11 +1069,13 @@ window.showAuth = function(mode) {
 
 };
 
+
 window.closeAuth = function() {
 
     document.getElementById('auth-modal').style.display = 'none';
 
 };
+
 
 window.switchAuth = function() {
 
@@ -784,6 +1084,7 @@ window.switchAuth = function() {
     updateAuthDisplay();
 
 };
+
 
 function updateAuthDisplay() {
 
@@ -820,7 +1121,9 @@ document.getElementById('auth-form').addEventListener(
                 'Supabase is not configured yet.';
 
             return;
+
         }
+
 
         const email =
             document.getElementById('auth-email').value.trim();
@@ -838,9 +1141,11 @@ document.getElementById('auth-form').addEventListener(
 
         message.textContent = 'Please wait...';
 
+
         try {
 
             let result;
+
 
             if (authMode === 'signup') {
 
@@ -860,10 +1165,12 @@ document.getElementById('auth-form').addEventListener(
 
                 });
 
+
                 if (result.error) throw result.error;
 
                 message.textContent =
                     'Account created! Check your email and click the confirmation link before logging in.';
+
 
             } else {
 
@@ -875,6 +1182,7 @@ document.getElementById('auth-form').addEventListener(
 
                 });
 
+
                 if (result.error) throw result.error;
 
                 message.textContent = 'Login successful!';
@@ -882,6 +1190,7 @@ document.getElementById('auth-form').addEventListener(
                 setTimeout(window.closeAuth,1000);
 
             }
+
 
         } catch(error) {
 
@@ -909,6 +1218,7 @@ function updateUserDisplay(user) {
 
     const userEmail =
         document.getElementById('user-email');
+
 
     if (user) {
 
