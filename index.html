@@ -1,5 +1,1072 @@
 <!doctype html>
+<ht<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>The Events Hub Kenya | Events Across Kenya</title>
+
+<meta name="description" content="Discover concerts, festivals, parties, sports, church events and entertainment across Kenya. Find your next great moment with The Events Hub Kenya.">
+
+<meta name="theme-color" content="#124c37">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px Arial, sans-serif;
+    background: #f5f7f2;
+    color: #17251d;
+}
+
+header {
+    background: #124c37;
+    color: white;
+    padding: 18px 6%;
+    font-weight: bold;
+}
+
+header span {
+    color: #f0c56b;
+}
+
+.brand {
+    font-size: clamp(20px, 4vw, 28px);
+}
+
+#user-auth,
+#user-info {
+    margin-top: 12px;
+}
+
+#user-auth button,
+#user-info button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.hero {
+    padding: 50px 6%;
+    background: linear-gradient(120deg,#124c37,#368b63);
+    color: white;
+}
+
+.hero small {
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #f0c56b;
+}
+
+.hero h1 {
+    font-size: clamp(32px,6vw,58px);
+    margin: 15px 0;
+    line-height: 1.15;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 700px;
+    font-size: 17px;
+}
+
+.hero-highlight {
+    color: #f0c56b;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #f0c56b;
+    color: #124c37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    color: #124c37;
+    margin-bottom: 8px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    border: 1px solid #d9e2da;
+    border-radius: 8px;
+    background: white;
+    min-width: 160px;
+    flex: 1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e8df;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.07);
+}
+
+.banner {
+    background: linear-gradient(135deg,#d9ebdc,#f4e7c6);
+    padding: 20px;
+    font-size: 28px;
+}
+
+/* EVENT POSTERS */
+.poster {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: #e8f3e9;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.body {
+    padding: 17px;
+}
+
+.body h3 {
+    margin: 0 0 10px;
+    color: #124c37;
+    line-height: 1.4;
+}
+
+.meta {
+    color: #66756b;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    font-weight: bold;
+    color: #14583e;
+    margin-top: 13px;
+}
+
+.tag {
+    font-size: 12px;
+    background: #e8f3e9;
+    color: #14583e;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.empty {
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    color: #6d7b72;
+    grid-column: 1/-1;
+}
+
+.note {
+    font-size: 12px;
+    color: #718077;
+    margin: 20px 0;
+}
+
+/* EVENT BUTTONS */
+
+.whatsapp-share-btn {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 12px;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.whatsapp-share-btn:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+}
+
+/* SOCIAL MEDIA */
+
+.social-section {
+    background: white;
+    margin: 30px auto;
+    padding: 35px 20px;
+    max-width: 1200px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #e0e8df;
+}
+
+.social-section h2 {
+    color: #124c37;
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.social-section p {
+    color: #66756b;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: .2s;
+    min-width: 220px;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.whatsapp-channel {
+    background: #25D366;
+}
+
+.x-social {
+    background: #000;
+}
+
+/* FOOTER */
+
+footer {
+    background: #124c37;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+footer .footer-brand {
+    color: #f0c56b;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* AUTH MODAL */
+
+#auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    color: #222;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.auth-box button {
+    cursor: pointer;
+}
+
+#auth-message {
+    line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .hero {
+        padding: 35px 5%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="brand">
+        The Events <span>Hub Kenya 🇰🇪</span>
+    </div>
+
+    <div id="user-auth">
+        <button onclick="showAuth('login')">Login</button>
+        <button onclick="showAuth('signup')">Sign Up</button>
+    </div>
+
+    <div id="user-info" style="display:none;">
+        <span id="user-email"></span>
+        <button onclick="logoutUser()">Logout</button>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <small>EVENTS · ENTERTAINMENT · EXPERIENCES · KENYA</small>
+
+    <h1>
+        Kenya's <span class="hero-highlight">Home of Events.</span>
+    </h1>
+
+    <p>
+        Discover concerts, festivals, parties, sports,
+        church gatherings, cultural celebrations and exciting
+        experiences happening across Kenya.
+        Your next great moment starts here.
+    </p>
+
+    <p>
+        <strong>Discover. Attend. Experience.</strong>
+    </p>
+
+    <a href="#events" class="hero-btn">
+        Explore Events 🇰🇪
+    </a>
+</section>
+
+<!-- EVENTS SECTION -->
+<main class="wrap" id="events">
+    <div class="section-title">
+        <h2>Discover Events Across Kenya 🎉</h2>
+        <p>
+            Find something exciting happening near you
+            or anywhere across the country.
+        </p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <input
+            id="q"
+            type="search"
+            placeholder="Search events, venues or locations">
+
+        <select id="area">
+            <option value="all">All Kenya 🇰🇪</option>
+
+            <optgroup label="Counties">
+                <option value="Baringo">Baringo</option>
+                <option value="Bomet">Bomet</option>
+                <option value="Bungoma">Bungoma</option>
+                <option value="Busia">Busia</option>
+                <option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option>
+                <option value="Embu">Embu</option>
+                <option value="Garissa">Garissa</option>
+                <option value="Homa Bay">Homa Bay</option>
+                <option value="Isiolo">Isiolo</option>
+                <option value="Kajiado">Kajiado</option>
+                <option value="Kakamega">Kakamega</option>
+                <option value="Kericho">Kericho</option>
+                <option value="Kiambu">Kiambu</option>
+                <option value="Kilifi">Kilifi</option>
+                <option value="Kirinyaga">Kirinyaga</option>
+                <option value="Kisii">Kisii</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Kitui">Kitui</option>
+                <option value="Kwale">Kwale</option>
+                <option value="Laikipia">Laikipia</option>
+                <option value="Lamu">Lamu</option>
+                <option value="Machakos">Machakos</option>
+                <option value="Makueni">Makueni</option>
+                <option value="Mandera">Mandera</option>
+                <option value="Marsabit">Marsabit</option>
+                <option value="Meru">Meru</option>
+                <option value="Migori">Migori</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Murang'a">Murang'a</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Nandi">Nandi</option>
+                <option value="Narok">Narok</option>
+                <option value="Nyamira">Nyamira</option>
+                <option value="Nyandarua">Nyandarua</option>
+                <option value="Nyeri">Nyeri</option>
+                <option value="Samburu">Samburu</option>
+                <option value="Siaya">Siaya</option>
+                <option value="Taita-Taveta">Taita-Taveta</option>
+                <option value="Tana River">Tana River</option>
+                <option value="Tharaka-Nithi">Tharaka-Nithi</option>
+                <option value="Trans Nzoia">Trans Nzoia</option>
+                <option value="Turkana">Turkana</option>
+                <option value="Uasin Gishu">Uasin Gishu</option>
+                <option value="Vihiga">Vihiga</option>
+                <option value="Wajir">Wajir</option>
+                <option value="West Pokot">West Pokot</option>
+            </optgroup>
+
+            <optgroup label="Other event locations" id="other-areas">
+            </optgroup>
+        </select>
+
+        <input id="month" type="month">
+    </div>
+
+    <!-- EVENT CARDS -->
+    <div id="grid" class="grid"></div>
+
+    <p id="empty" class="empty" hidden>
+        No published events match your filters.
+        Try another county, month or search term.
+    </p>
+
+    <p class="note">
+        Confirm event dates, prices, venue and availability
+        with the event organisers before making payments.
+    </p>
+</main>
+
+<!-- SOCIAL MEDIA FOLLOW SECTION -->
+<section class="social-section">
+    <h2>Stay Connected With The Events Hub Kenya! 🎉</h2>
+
+    <p>
+        Never miss an exciting event!
+        Follow us for concerts, festivals, parties, sports,
+        entertainment, event announcements and updates
+        from across Kenya.
+    </p>
+
+    <div class="social-buttons">
+        <a
+            class="social-btn whatsapp-channel"
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+            🟢 Follow Our WhatsApp Channel
+        </a>
+
+        <a
+            class="social-btn x-social"
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+            𝕏 Follow Us on X
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="footer-brand">
+        The Events Hub Kenya 🇰🇪
+    </p>
+
+    <p>Kenya's Home of Events.</p>
+    <p>Discover. Attend. Experience.</p>
+    <p>Events, Entertainment & Experiences — Nationwide.</p>
+
+    <p>
+        Follow us:
+        <a
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+            WhatsApp
+        </a>
+        |
+        <a
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+            X
+        </a>
+    </p>
+
+    <p style="font-size:12px;margin-top:18px;">
+        © 2026 The Events Hub Kenya. All rights reserved.
+    </p>
+</footer>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div id="auth-modal">
+    <div class="auth-box">
+        <button
+            onclick="closeAuth()"
+            style="float:right;border:none;background:none;font-size:22px;">
+            ✕
+        </button>
+
+        <h2 id="auth-title">Login</h2>
+
+        <form id="auth-form">
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Your email address"
+                required>
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Password (minimum 6 characters)"
+                required
+                minlength="6">
+
+            <button
+                type="submit"
+                id="auth-submit"
+                style="width:100%;padding:12px;background:#166534;color:white;border:none;border-radius:6px;margin-top:10px;">
+                Login
+            </button>
+        </form>
+
+        <p id="auth-message" style="margin-top:15px;"></p>
+
+        <p style="text-align:center;">
+            <span id="auth-switch-text">
+                Don't have an account?
+            </span>
+
+            <button
+                id="auth-switch"
+                onclick="switchAuth()"
+                style="border:none;background:none;color:#166534;font-weight:bold;">
+                Sign Up
+            </button>
+        </p>
+    </div>
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+const grid = document.getElementById('grid');
+
+let events = [];
+let db = null;
+let authMode = "login";
+
+/* HELPERS */
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+}
+
+function fmt(d) {
+    return d
+        ? new Date(d + 'T00:00:00').toLocaleDateString(
+            'en-GB',
+            {
+                day:'numeric',
+                month:'long',
+                year:'numeric'
+            }
+        )
+        : 'Date TBC';
+}
+
+function safeURL(url) {
+    if (!url) return '';
+
+    try {
+        const parsed = new URL(url);
+
+        if (
+            parsed.protocol === 'https:' ||
+            parsed.protocol === 'http:'
+        ) {
+            return parsed.href;
+        }
+    } catch (error) {}
+
+    return '';
+}
+
+/* WHATSAPP EVENT SHARING */
+function shareEventWhatsApp(event) {
+    const eventDate = fmt(event.event_date);
+
+    const eventLocation =
+        [event.venue, event.area]
+        .filter(Boolean)
+        .join(', ');
+
+    const eventPrice =
+        event.price === null || event.price === undefined
+        ? 'Price to be confirmed'
+        : 'KSH ' + Number(event.price).toLocaleString('en-KE');
+
+    const message = `🎉 ${event.title}
+
+📅 Date: ${eventDate}
+📍 Location: ${eventLocation || 'To be announced'}
+💰 Price: ${eventPrice}
+
+${event.description || ''}
+
+Discover more events across Kenya on The Events Hub Kenya 🇰🇪:
+${window.location.href}
+
+Kenya's Home of Events.
+Discover. Attend. Experience.
+
+Share and invite your friends!`;
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+/* POPULATE ADDITIONAL LOCATIONS FROM DATABASE */
+function populateAreas() {
+    const otherAreas = document.getElementById('other-areas');
+
+    const countyOptions = Array.from(
+        document.querySelectorAll('#area option')
+    ).map(option => option.value);
+
+    const known = new Set(
+        countyOptions.map(v => v.toLowerCase())
+    );
+
+    const uniqueAreas = [...new Set(
+        events.map(e => e.area).filter(Boolean)
+    )];
+
+    uniqueAreas.sort((a,b) => a.localeCompare(b));
+
+    uniqueAreas.forEach(area => {
+        if (!known.has(area.toLowerCase())) {
+            const option = document.createElement('option');
+            option.value = area;
+            option.textContent = area;
+            otherAreas.appendChild(option);
+        }
+    });
+}
+
+/* EVENT DISPLAY */
+function draw() {
+    const q = document.getElementById('q').value.toLowerCase();
+    const a = document.getElementById('area').value;
+    const m = document.getElementById('month').value;
+
+    const list = events.filter(e => {
+        const searchable = [
+            e.title,
+            e.area,
+            e.venue,
+            e.category,
+            e.description
+        ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+
+        return searchable.includes(q) &&
+            (a === 'all' || e.area === a) &&
+            (!m || (e.event_date || '').startsWith(m));
+    });
+
+    grid.innerHTML = list.map(e => {
+        const eventLink = safeURL(e.event_url);
+        const posterURL = safeURL(e.image_url);
+
+        return `
+        <article class="card">
+
+            ${
+                posterURL
+                ? `<div class="poster">
+                     <img src="${esc(posterURL)}"
+                          alt="${esc(e.title)} poster"
+                          loading="lazy">
+                   </div>`
+                : `<div class="banner">
+                     🎉 <span class="tag">${esc(e.category || 'Event')}</span>
+                   </div>`
+            }
+
+            <div class="body">
+                <h3>${esc(e.title)}</h3>
+
+                <div class="meta">
+                    📍 ${esc(e.venue || 'Venue TBC')},
+                    ${esc(e.area || 'Location TBC')}
+
+                    <br>
+
+                    📅 ${fmt(e.event_date)}
+
+                    ${
+                        e.end_date && e.end_date !== e.event_date
+                        ? ' – ' + fmt(e.end_date)
+                        : ''
+                    }
+
+                    <br>
+
+                    ${esc(e.description || '')}
+                </div>
+
+                <div class="price">
+                    ${
+                        e.price === null || e.price === undefined
+                        ? 'Price to be confirmed'
+                        : 'KSH ' + Number(e.price).toLocaleString('en-KE')
+                    }
+                </div>
+
+                ${
+                    eventLink
+                    ? `<p>
+                        <a href="${esc(eventLink)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                           🎟️ Event / Tickets
+                        </a>
+                       </p>`
+                    : ''
+                }
+
+                <button
+                    type="button"
+                    class="whatsapp-share-btn"
+                    data-event-id="${esc(e.id)}">
+                    🟢 Share Event on WhatsApp
+                </button>
+            </div>
+        </article>
+        `;
+    }).join('');
+
+    document.getElementById('empty').hidden = list.length > 0;
+}
+
+/* WHATSAPP EVENT BUTTON CLICK */
+grid.addEventListener('click', function(e) {
+    const button = e.target.closest('.whatsapp-share-btn');
+    if (!button) return;
+
+    const selectedEvent = events.find(
+        event => String(event.id) === button.dataset.eventId
+    );
+
+    if (selectedEvent) {
+        shareEventWhatsApp(selectedEvent);
+    }
+});
+
+/* FILTERS */
+['q','area','month'].forEach(id => {
+    document.getElementById(id).addEventListener(
+        id === 'q' ? 'input' : 'change',
+        draw
+    );
+});
+
+/* LOAD EVENTS FROM SUPABASE */
+async function start() {
+    if (
+        !window.SUPABASE_URL ||
+        !window.SUPABASE_ANON_KEY ||
+        String(window.SUPABASE_URL).includes('PASTE_') ||
+        String(window.SUPABASE_ANON_KEY).includes('PASTE_')
+    ) {
+        grid.innerHTML = `
+            <div class="empty">
+                Configure Supabase in config.js to load live events.
+            </div>
+        `;
+        return;
+    }
+
+    db = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_ANON_KEY
+    );
+
+    /* FETCH PUBLISHED EVENTS, INCLUDING THEIR POSTER URL */
+    const {data,error} = await db
+        .from('events')
+        .select('id,title,category,area,venue,event_date,end_date,price,description,event_url,status,image_url')
+        .eq('status','Published')
+        .order('event_date');
+
+    if (error) {
+        grid.innerHTML = `
+            <div class="empty">
+                Could not load events. Check the Supabase setup.
+            </div>
+        `;
+        console.error(error);
+        return;
+    }
+
+    events = data || [];
+    populateAreas();
+    draw();
+
+    /* CHECK CURRENT LOGIN */
+    const {data:sessionData,error:sessionError} =
+        await db.auth.getSession();
+
+    if (!sessionError) {
+        updateUserDisplay(sessionData.session?.user || null);
+    }
+
+    /* WATCH LOGIN CHANGES */
+    db.auth.onAuthStateChange((event,session) => {
+        updateUserDisplay(session?.user || null);
+    });
+}
+
+/* AUTHENTICATION */
+window.showAuth = function(mode) {
+    authMode = mode;
+    document.getElementById('auth-modal').style.display = 'flex';
+    updateAuthDisplay();
+};
+
+window.closeAuth = function() {
+    document.getElementById('auth-modal').style.display = 'none';
+};
+
+window.switchAuth = function() {
+    authMode = authMode === 'login' ? 'signup' : 'login';
+    updateAuthDisplay();
+};
+
+function updateAuthDisplay() {
+    document.getElementById('auth-title').textContent =
+        authMode === 'login' ? 'Login' : 'Create Account';
+
+    document.getElementById('auth-submit').textContent =
+        authMode === 'login' ? 'Login' : 'Sign Up';
+
+    document.getElementById('auth-switch-text').textContent =
+        authMode === 'login'
+        ? "Don't have an account?"
+        : "Already have an account?";
+
+    document.getElementById('auth-switch').textContent =
+        authMode === 'login' ? 'Sign Up' : 'Login';
+
+    document.getElementById('auth-message').textContent = '';
+}
+
+/* LOGIN AND SIGNUP */
+document.getElementById('auth-form').addEventListener(
+    'submit',
+    async function(e) {
+        e.preventDefault();
+
+        if (!db) {
+            document.getElementById('auth-message').textContent =
+                'Supabase is not configured yet.';
+            return;
+        }
+
+        const email =
+            document.getElementById('auth-email').value.trim();
+
+        const password =
+            document.getElementById('auth-password').value;
+
+        const message =
+            document.getElementById('auth-message');
+
+        const submitButton =
+            document.getElementById('auth-submit');
+
+        submitButton.disabled = true;
+        message.textContent = 'Please wait...';
+
+        try {
+            let result;
+
+            if (authMode === 'signup') {
+                result = await db.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        emailRedirectTo:
+                            window.location.origin +
+                            window.location.pathname
+                    }
+                });
+
+                if (result.error) throw result.error;
+
+                message.textContent =
+                    'Account created! Check your email and click the confirmation link before logging in.';
+            } else {
+                result = await db.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (result.error) throw result.error;
+
+                message.textContent = 'Login successful!';
+                setTimeout(window.closeAuth,1000);
+            }
+        } catch(error) {
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+        }
+    }
+);
+
+/* USER DISPLAY */
+function updateUserDisplay(user) {
+    const authButtons =
+        document.getElementById('user-auth');
+
+    const userInfo =
+        document.getElementById('user-info');
+
+    const userEmail =
+        document.getElementById('user-email');
+
+    if (user) {
+        authButtons.style.display = 'none';
+        userInfo.style.display = 'block';
+        userEmail.textContent = user.email;
+    } else {
+        authButtons.style.display = 'block';
+        userInfo.style.display = 'none';
+        userEmail.textContent = '';
+    }
+}
+
+/* LOGOUT */
+window.logoutUser = async function() {
+    if (!db) return;
+
+    const {error} = await db.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+    }
+};
+
+/* START WEBSITE */
+start();
+</script>
+
+</body>
+</html>ml lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
