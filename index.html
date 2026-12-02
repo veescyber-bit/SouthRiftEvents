@@ -1,1389 +1,1067 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#101310">
-    <title>South Rift Events Admin</title>
-
-    <style>
-        :root {
-            --bg: #101310;
-            --surface: #191e1a;
-            --surface-raised: #222923;
-            --surface-hover: #2a332c;
-            --border: #303a32;
-            --text: #f5f7f5;
-            --muted: #a0aca2;
-            --green: #1ed760;
-            --green-dark: #123e2d;
-            --gold: #f0c56b;
-            --danger: #ff7474;
-            --radius: 16px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            color-scheme: dark;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font: 15px/1.5 Arial, Helvetica, sans-serif;
-            background:
-                radial-gradient(ellipse at top left, #1b3023 0, transparent 42%),
-                var(--bg);
-            color: var(--text);
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
-
-        button {
-            border: 0;
-            border-radius: 999px;
-            padding: 11px 18px;
-            font-weight: 700;
-            cursor: pointer;
-            transition:
-                background .18s ease,
-                transform .18s ease,
-                opacity .18s ease;
-        }
-
-        button:hover:not(:disabled) {
-            transform: scale(1.025);
-        }
-
-        button:active:not(:disabled) {
-            transform: scale(.98);
-        }
-
-        button:disabled {
-            opacity: .5;
-            cursor: not-allowed;
-        }
-
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
-            outline: 2px solid var(--green);
-            outline-offset: 3px;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            min-height: 76px;
-            padding: 16px max(5%, calc((100% - 1200px) / 2));
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            background: rgba(16, 19, 16, .94);
-            border-bottom: 1px solid rgba(255,255,255,.07);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        header b {
-            font-size: 19px;
-            letter-spacing: -.5px;
-        }
-
-        header b span {
-            color: var(--green);
-        }
-
-        .wrap {
-            width: min(1200px, 100%);
-            margin: 30px auto;
-            padding: 0 24px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid rgba(255,255,255,.065);
-            border-radius: var(--radius);
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,.12);
-        }
-
-        .login {
-            max-width: 440px;
-            margin: 9vh auto;
-            padding: 32px;
-        }
-
-        h1,
-        h2,
-        h3,
-        p {
-            overflow-wrap: anywhere;
-        }
-
-        h1 {
-            font-size: clamp(25px, 4vw, 34px);
-            line-height: 1.15;
-            letter-spacing: -1px;
-        }
-
-        h2 {
-            font-size: 21px;
-            letter-spacing: -.4px;
-        }
-
-        .login h1 {
-            margin-top: 0;
-        }
-
-        .muted,
-        .foot {
-            color: var(--muted);
-        }
-
-        .muted {
-            font-size: 13px;
-        }
-
-        .foot {
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        .primary {
-            background: var(--green);
-            color: #071b0d;
-        }
-
-        .primary:hover:not(:disabled) {
-            background: #45e878;
-        }
-
-        .secondary {
-            background: var(--surface-raised);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        .secondary:hover:not(:disabled) {
-            background: var(--surface-hover);
-        }
-
-        header button.secondary {
-            background: var(--surface-raised);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        .danger {
-            background: #402322;
-            color: #ffb2ad;
-            border: 1px solid #63302e;
-        }
-
-        .danger:hover:not(:disabled) {
-            background: #59302d;
-        }
-
-        .field {
-            margin: 15px 0;
-            min-width: 0;
-        }
-
-        .field label {
-            display: block;
-            font-weight: 700;
-            font-size: 13px;
-            color: #dce5dd;
-            margin-bottom: 8px;
-        }
-
-        .field input,
-        .field select,
-        .field textarea,
-        #search {
-            width: 100%;
-            min-width: 0;
-            padding: 12px 14px;
-            color: var(--text);
-            background: #111612;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font: inherit;
-            transition: border-color .18s ease, background .18s ease;
-        }
-
-        .field input:hover,
-        .field select:hover,
-        .field textarea:hover,
-        #search:hover {
-            border-color: #536357;
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus,
-        #search:focus {
-            outline: none;
-            border-color: var(--green);
-            background: #151d17;
-        }
-
-        .field input[type="file"] {
-            padding: 10px;
-            font-size: 13px;
-        }
-
-        .field input[type="file"]::file-selector-button {
-            margin-right: 12px;
-            padding: 8px 12px;
-            border: 0;
-            border-radius: 999px;
-            background: var(--surface-hover);
-            color: var(--text);
-            cursor: pointer;
-        }
-
-        .field textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .field input[type="date"] {
-            color-scheme: dark;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0 18px;
-        }
-
-        .full {
-            grid-column: 1 / -1;
-        }
-
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        #app > .card:first-child {
-            padding: 30px;
-            background:
-                linear-gradient(120deg, rgba(30,215,96,.09), transparent 70%),
-                var(--surface);
-        }
-
-        #app > .card:first-child h1 {
-            margin-bottom: 8px !important;
-        }
-
-        #add {
-            min-height: 46px;
-            padding-inline: 22px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-            padding: 0;
-        }
-
-        .stat {
-            min-width: 0;
-            padding: 22px;
-            background: linear-gradient(145deg, #202a22, #181e19);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            color: #d4ded6;
-            font-size: 13px;
-        }
-
-        .stat b {
-            display: block;
-            margin-top: 10px;
-            font-size: clamp(28px, 4vw, 36px);
-            line-height: 1.1;
-            color: var(--green);
-            letter-spacing: -1px;
-        }
-
-        #app > .card:has(.tablewrap) {
-            padding: 24px;
-        }
-
-        #search {
-            width: min(300px, 100%);
-        }
-
-        .tablewrap {
-            width: 100%;
-            overflow-x: auto;
-            margin-top: 14px;
-            border-radius: 10px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 620px;
-        }
-
-        td,
-        th {
-            text-align: left;
-            padding: 15px 12px;
-            border-bottom: 1px solid #2a332c;
-            font-size: 13px;
-            vertical-align: middle;
-        }
-
-        th {
-            color: var(--muted);
-            font-size: 11px;
-            letter-spacing: 1px;
-            font-weight: 700;
-        }
-
-        td b {
-            color: var(--text);
-        }
-
-        tbody tr {
-            transition: background .15s ease;
-        }
-
-        tbody tr:hover {
-            background: rgba(255,255,255,.025);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: 0;
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 10px;
-            border-radius: 999px;
-            background: #163d27;
-            color: #69ed98;
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .pill.draft {
-            background: #40351b;
-            color: #f2d18b;
-        }
-
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .actions button {
-            padding: 7px 12px;
-            font-size: 12px;
-        }
-
-        #editor {
-            scroll-margin-top: 100px;
-            border-color: rgba(30,215,96,.25);
-        }
-
-        #editor .top {
-            margin-bottom: 18px;
-        }
-
-        #editor .top h2 {
-            margin-bottom: 0;
-        }
-
-        #savebutton {
-            margin-top: 8px;
-        }
-
-        #cancel {
-            margin-left: 6px;
-        }
-
-        .image-preview {
-            display: block;
-            max-width: min(320px, 100%);
-            max-height: 220px;
-            object-fit: contain;
-            border-radius: 12px;
-            margin-top: 14px;
-            border: 1px solid var(--border);
-            background: #111612;
-        }
-
-        #imagehint {
-            margin-top: 8px;
-        }
-
-        .msg {
-            padding: 13px 15px;
-            background: #40351b;
-            color: #f2d18b;
-            border: 1px solid rgba(240,197,107,.15);
-            border-radius: 10px;
-            margin: 14px 0;
-            overflow-wrap: anywhere;
-        }
-
-        .msg.err {
-            background: #3d2020;
-            color: #ffaaa5;
-            border-color: rgba(255,116,116,.2);
-        }
-
-        .msg.ok {
-            background: #173b27;
-            color: #8aefad;
-            border-color: rgba(30,215,96,.18);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        #setup {
-            max-width: 650px;
-            margin-inline: auto;
-        }
-
-        #setup h2 {
-            margin-top: 0;
-            color: var(--gold);
-        }
-
-        #loginform .primary {
-            margin-top: 8px;
-            min-height: 46px;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                min-height: 66px;
-                padding: 14px 18px;
-            }
-
-            header b {
-                font-size: 16px;
-            }
-
-            .wrap {
-                margin: 20px auto;
-                padding: 0 14px;
-            }
-
-            .card {
-                padding: 19px;
-                margin-bottom: 15px;
-                border-radius: 14px;
-            }
-
-            #app > .card:first-child {
-                padding: 23px 19px;
-            }
-
-            .stats {
-                gap: 10px;
-            }
-
-            .stat {
-                padding: 17px;
-            }
-
-            .stat b {
-                font-size: 28px;
-            }
-
-            #app > .card:has(.tablewrap) {
-                padding: 18px 14px;
-            }
-
-            #search {
-                width: 100%;
-            }
-
-            #app > .card:has(.tablewrap) .top {
-                align-items: stretch;
-            }
-
-            #app > .card:has(.tablewrap) .top h2 {
-                margin-bottom: 4px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .full {
-                grid-column: auto;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .stat {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 14px;
-                padding: 15px 18px;
-            }
-
-            .stat b {
-                margin-top: 0;
-                font-size: 25px;
-            }
-
-            .login {
-                margin: 5vh auto;
-                padding: 24px 19px;
-            }
-
-            #add {
-                width: 100%;
-            }
-
-            #editor .top {
-                align-items: center;
-            }
-
-            #savebutton,
-            #cancel {
-                min-height: 44px;
-            }
-
-            .actions {
-                gap: 5px;
-            }
-
-            .actions button {
-                padding: 7px 10px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>The Events Hub Kenya | Events Across Kenya</title>
+
+<meta name="description" content="Discover concerts, festivals, parties, sports, church events and entertainment across Kenya. Find your next great moment with The Events Hub Kenya.">
+
+<meta name="theme-color" content="#124c37">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px Arial, sans-serif;
+    background: #f5f7f2;
+    color: #17251d;
+}
+
+header {
+    background: #124c37;
+    color: white;
+    padding: 18px 6%;
+    font-weight: bold;
+}
+
+header span {
+    color: #f0c56b;
+}
+
+.brand {
+    font-size: clamp(20px, 4vw, 28px);
+}
+
+#user-auth,
+#user-info {
+    margin-top: 12px;
+}
+
+#user-auth button,
+#user-info button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.hero {
+    padding: 50px 6%;
+    background: linear-gradient(120deg,#124c37,#368b63);
+    color: white;
+}
+
+.hero small {
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #f0c56b;
+}
+
+.hero h1 {
+    font-size: clamp(32px,6vw,58px);
+    margin: 15px 0;
+    line-height: 1.15;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 700px;
+    font-size: 17px;
+}
+
+.hero-highlight {
+    color: #f0c56b;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #f0c56b;
+    color: #124c37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    color: #124c37;
+    margin-bottom: 8px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    border: 1px solid #d9e2da;
+    border-radius: 8px;
+    background: white;
+    min-width: 160px;
+    flex: 1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e8df;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.07);
+}
+
+.banner {
+    background: linear-gradient(135deg,#d9ebdc,#f4e7c6);
+    padding: 20px;
+    font-size: 28px;
+}
+
+/* EVENT POSTERS */
+.poster {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: #e8f3e9;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.body {
+    padding: 17px;
+}
+
+.body h3 {
+    margin: 0 0 10px;
+    color: #124c37;
+    line-height: 1.4;
+}
+
+.meta {
+    color: #66756b;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    font-weight: bold;
+    color: #14583e;
+    margin-top: 13px;
+}
+
+.tag {
+    font-size: 12px;
+    background: #e8f3e9;
+    color: #14583e;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.empty {
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    color: #6d7b72;
+    grid-column: 1/-1;
+}
+
+.note {
+    font-size: 12px;
+    color: #718077;
+    margin: 20px 0;
+}
+
+/* EVENT BUTTONS */
+
+.whatsapp-share-btn {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 12px;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.whatsapp-share-btn:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+}
+
+/* SOCIAL MEDIA */
+
+.social-section {
+    background: white;
+    margin: 30px auto;
+    padding: 35px 20px;
+    max-width: 1200px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #e0e8df;
+}
+
+.social-section h2 {
+    color: #124c37;
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.social-section p {
+    color: #66756b;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: .2s;
+    min-width: 220px;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.whatsapp-channel {
+    background: #25D366;
+}
+
+.x-social {
+    background: #000;
+}
+
+/* FOOTER */
+
+footer {
+    background: #124c37;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+footer .footer-brand {
+    color: #f0c56b;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* AUTH MODAL */
+
+#auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    color: #222;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.auth-box button {
+    cursor: pointer;
+}
+
+#auth-message {
+    line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .hero {
+        padding: 35px 5%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-    <b>South Rift <span>Events</span> / Admin</b>
-    <button id="logout" class="secondary hidden">Sign out</button>
-</header>
-
-<main class="wrap">
-
-    <div id="setup" class="card hidden">
-        <h2>Configuration required</h2>
-        <p>Fill in your Supabase project URL and anon/public key in config.js, then reload.</p>
+    <div class="brand">
+        The Events <span>Hub Kenya 🇰🇪</span>
     </div>
 
-    <section id="login" class="card login hidden">
-        <h1>Administrator sign in</h1>
-        <p class="muted">Use the admin account created in Supabase.</p>
-        <div id="loginmsg" class="msg hidden"></div>
+    <div id="user-auth">
+        <button onclick="showAuth('login')">Login</button>
+        <button onclick="showAuth('signup')">Sign Up</button>
+    </div>
 
-        <form id="loginform">
-            <div class="field">
-                <label for="email">Email</label>
-                <input id="email" type="email" autocomplete="username" required>
-            </div>
+    <div id="user-info" style="display:none;">
+        <span id="user-email"></span>
+        <button onclick="logoutUser()">Logout</button>
+    </div>
+</header>
 
-            <div class="field">
-                <label for="password">Password</label>
-                <input id="password" type="password" autocomplete="current-password" required>
-            </div>
+<!-- HERO SECTION -->
+<section class="hero">
+    <small>EVENTS · ENTERTAINMENT · EXPERIENCES · KENYA</small>
 
-            <button class="primary" style="width:100%">Sign in</button>
-        </form>
+    <h1>
+        Kenya's <span class="hero-highlight">Home of Events.</span>
+    </h1>
 
-        <p class="foot">
-            Access is checked by database row-level security.
-            There is no public admin registration.
+    <p>
+        Discover concerts, festivals, parties, sports,
+        church gatherings, cultural celebrations and exciting
+        experiences happening across Kenya.
+        Your next great moment starts here.
+    </p>
+
+    <p>
+        <strong>Discover. Attend. Experience.</strong>
+    </p>
+
+    <a href="#events" class="hero-btn">
+        Explore Events 🇰🇪
+    </a>
+</section>
+
+<!-- EVENTS SECTION -->
+<main class="wrap" id="events">
+    <div class="section-title">
+        <h2>Discover Events Across Kenya 🎉</h2>
+        <p>
+            Find something exciting happening near you
+            or anywhere across the country.
         </p>
-    </section>
+    </div>
 
-    <section id="app" class="hidden">
+    <!-- FILTERS -->
+    <div class="filters">
+        <input
+            id="q"
+            type="search"
+            placeholder="Search events, venues or locations">
 
-        <div class="card top">
-            <div>
-                <h1 style="margin:0 0 6px">Events dashboard</h1>
-                <div class="muted">Manage live event listings.</div>
-            </div>
+        <select id="area">
+            <option value="all">All Kenya 🇰🇪</option>
 
-            <button class="primary" id="add">＋ Add event</button>
-        </div>
+            <optgroup label="Counties">
+                <option value="Baringo">Baringo</option>
+                <option value="Bomet">Bomet</option>
+                <option value="Bungoma">Bungoma</option>
+                <option value="Busia">Busia</option>
+                <option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option>
+                <option value="Embu">Embu</option>
+                <option value="Garissa">Garissa</option>
+                <option value="Homa Bay">Homa Bay</option>
+                <option value="Isiolo">Isiolo</option>
+                <option value="Kajiado">Kajiado</option>
+                <option value="Kakamega">Kakamega</option>
+                <option value="Kericho">Kericho</option>
+                <option value="Kiambu">Kiambu</option>
+                <option value="Kilifi">Kilifi</option>
+                <option value="Kirinyaga">Kirinyaga</option>
+                <option value="Kisii">Kisii</option>
+                <option value="Kisumu">Kisumu</option>
+                <option value="Kitui">Kitui</option>
+                <option value="Kwale">Kwale</option>
+                <option value="Laikipia">Laikipia</option>
+                <option value="Lamu">Lamu</option>
+                <option value="Machakos">Machakos</option>
+                <option value="Makueni">Makueni</option>
+                <option value="Mandera">Mandera</option>
+                <option value="Marsabit">Marsabit</option>
+                <option value="Meru">Meru</option>
+                <option value="Migori">Migori</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Murang'a">Murang'a</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Nandi">Nandi</option>
+                <option value="Narok">Narok</option>
+                <option value="Nyamira">Nyamira</option>
+                <option value="Nyandarua">Nyandarua</option>
+                <option value="Nyeri">Nyeri</option>
+                <option value="Samburu">Samburu</option>
+                <option value="Siaya">Siaya</option>
+                <option value="Taita-Taveta">Taita-Taveta</option>
+                <option value="Tana River">Tana River</option>
+                <option value="Tharaka-Nithi">Tharaka-Nithi</option>
+                <option value="Trans Nzoia">Trans Nzoia</option>
+                <option value="Turkana">Turkana</option>
+                <option value="Uasin Gishu">Uasin Gishu</option>
+                <option value="Vihiga">Vihiga</option>
+                <option value="Wajir">Wajir</option>
+                <option value="West Pokot">West Pokot</option>
+            </optgroup>
 
-        <div class="card stats">
-            <div class="stat">
-                Total events
-                <b id="total">0</b>
-            </div>
+            <optgroup label="Other event locations" id="other-areas">
+            </optgroup>
+        </select>
 
-            <div class="stat">
-                Published
-                <b id="pub">0</b>
-            </div>
+        <input id="month" type="month">
+    </div>
 
-            <div class="stat">
-                Drafts
-                <b id="draft">0</b>
-            </div>
-        </div>
+    <!-- EVENT CARDS -->
+    <div id="grid" class="grid"></div>
 
-        <div class="card">
-            <div class="top">
-                <h2>Events</h2>
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="Search event/location"
-                    aria-label="Search events by name or location"
-                >
-            </div>
+    <p id="empty" class="empty" hidden>
+        No published events match your filters.
+        Try another county, month or search term.
+    </p>
 
-            <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
-
-            <div class="tablewrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>EVENT</th>
-                            <th>DATE</th>
-                            <th>STATUS</th>
-                            <th>PRICE</th>
-                            <th>ACTIONS</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="rows"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="editor" class="card hidden">
-            <div class="top">
-                <h2 id="formtitle">Add event</h2>
-                <button type="button" class="secondary" id="close">Close</button>
-            </div>
-
-            <form id="eventform">
-                <input id="id" type="hidden">
-
-                <div class="grid">
-
-                    <div class="field full">
-                        <label for="title">Event name *</label>
-                        <input id="title" required>
-                    </div>
-
-                    <div class="field">
-                        <label for="category">Category</label>
-                        <select id="category">
-                            <option>Music</option>
-                            <option>Community</option>
-                            <option>Sports</option>
-                            <option>Culture</option>
-                            <option>Comedy</option>
-                            <option>Education</option>
-                            <option>Social</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="area">Area</label>
-                        <select id="area">
-                            <option>Kericho</option>
-                            <option>Bomet</option>
-                            <option>Narok</option>
-                            <option>Sotik</option>
-                            <option>Litein</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-
-                    <div class="field full">
-                        <label for="venue">Venue *</label>
-                        <input id="venue" required>
-                    </div>
-
-                    <div class="field">
-                        <label for="date">Start date *</label>
-                        <input id="date" type="date" required>
-                    </div>
-
-                    <div class="field">
-                        <label for="enddate">End date</label>
-                        <input id="enddate" type="date">
-                    </div>
-
-                    <div class="field">
-                        <label for="price">Ticket price (KSH; blank if TBC)</label>
-                        <input id="price" type="number" min="0" step="any">
-                    </div>
-
-                    <div class="field">
-                        <label for="status">Status</label>
-                        <select id="status">
-                            <option>Draft</option>
-                            <option>Published</option>
-                            <option>Cancelled</option>
-                        </select>
-                    </div>
-
-                    <div class="field full">
-                        <label for="description">Description</label>
-                        <textarea id="description"></textarea>
-                    </div>
-
-                    <div class="field full">
-                        <label for="eventimage">Event poster / image</label>
-                        <input
-                            id="eventimage"
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                        >
-
-                        <small class="muted">
-                            JPG, PNG or WebP. Maximum size: 5 MB.
-                        </small>
-
-                        <img
-                            id="imagepreview"
-                            class="image-preview hidden"
-                            alt="Event image preview"
-                        >
-
-                        <div id="imagehint" class="muted"></div>
-                    </div>
-
-                    <div class="field full">
-                        <label for="url">Ticket / event URL</label>
-                        <input id="url" type="url" placeholder="https://...">
-                    </div>
-
-                </div>
-
-                <button class="primary" id="savebutton" type="submit">
-                    Save event
-                </button>
-
-                <button type="button" class="secondary" id="cancel">
-                    Cancel
-                </button>
-            </form>
-        </div>
-
-        <p class="foot">
-            Connected to Supabase. Public website reads Published events.
-            Never put a service-role/secret key in browser code.
-        </p>
-
-    </section>
+    <p class="note">
+        Confirm event dates, prices, venue and availability
+        with the event organisers before making payments.
+    </p>
 </main>
 
+<!-- SOCIAL MEDIA FOLLOW SECTION -->
+<section class="social-section">
+    <h2>Stay Connected With The Events Hub Kenya! 🎉</h2>
+
+    <p>
+        Never miss an exciting event!
+        Follow us for concerts, festivals, parties, sports,
+        entertainment, event announcements and updates
+        from across Kenya.
+    </p>
+
+    <div class="social-buttons">
+        <a
+            class="social-btn whatsapp-channel"
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+            🟢 Follow Our WhatsApp Channel
+        </a>
+
+        <a
+            class="social-btn x-social"
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+            𝕏 Follow Us on X
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="footer-brand">
+        The Events Hub Kenya 🇰🇪
+    </p>
+
+    <p>Kenya's Home of Events.</p>
+    <p>Discover. Attend. Experience.</p>
+    <p>Events, Entertainment & Experiences — Nationwide.</p>
+
+    <p>
+        Follow us:
+        <a
+            href="https://whatsapp.com/channel/0029VbDkCC84o7qDonTnie3V"
+            target="_blank"
+            rel="noopener noreferrer">
+            WhatsApp
+        </a>
+        |
+        <a
+            href="https://x.com/kipk0r"
+            target="_blank"
+            rel="noopener noreferrer">
+            X
+        </a>
+    </p>
+
+    <p style="font-size:12px;margin-top:18px;">
+        © 2026 The Events Hub Kenya. All rights reserved.
+    </p>
+</footer>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div id="auth-modal">
+    <div class="auth-box">
+        <button
+            onclick="closeAuth()"
+            style="float:right;border:none;background:none;font-size:22px;">
+            ✕
+        </button>
+
+        <h2 id="auth-title">Login</h2>
+
+        <form id="auth-form">
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Your email address"
+                required>
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Password (minimum 6 characters)"
+                required
+                minlength="6">
+
+            <button
+                type="submit"
+                id="auth-submit"
+                style="width:100%;padding:12px;background:#166534;color:white;border:none;border-radius:6px;margin-top:10px;">
+                Login
+            </button>
+        </form>
+
+        <p id="auth-message" style="margin-top:15px;"></p>
+
+        <p style="text-align:center;">
+            <span id="auth-switch-text">
+                Don't have an account?
+            </span>
+
+            <button
+                id="auth-switch"
+                onclick="switchAuth()"
+                style="border:none;background:none;color:#166534;font-weight:bold;">
+                Sign Up
+            </button>
+        </p>
+    </div>
+</div>
+
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
-    const configured =
-        window.SUPABASE_URL &&
-        !window.SUPABASE_URL.includes('PASTE_') &&
-        window.SUPABASE_ANON_KEY &&
-        !window.SUPABASE_ANON_KEY.includes('PASTE_');
+const grid = document.getElementById('grid');
 
-    let db;
-    let events = [];
-    let authCheckInProgress = false;
+let events = [];
+let db = null;
+let authMode = "login";
 
-    const $ = id => document.getElementById(id);
+/* HELPERS */
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+}
 
-    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-    const IMAGE_BUCKET = 'event-images';
+function fmt(d) {
+    return d
+        ? new Date(d + 'T00:00:00').toLocaleDateString(
+            'en-GB',
+            {
+                day:'numeric',
+                month:'long',
+                year:'numeric'
+            }
+        )
+        : 'Date TBC';
+}
 
-    function msg(el, text, cls = '') {
-        el.textContent = text;
-        el.className = 'msg ' + cls;
-    }
+function safeURL(url) {
+    if (!url) return '';
 
-    function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-        }[c]));
-    }
+    try {
+        const parsed = new URL(url);
 
-    function datefmt(d) {
-        if (!d) return 'TBC';
-
-        const date = new Date(d + 'T00:00:00');
-
-        if (Number.isNaN(date.getTime())) return 'TBC';
-
-        return date.toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric'
-        });
-    }
-
-    function pricefmt(p) {
-        return p === null || p === ''
-            ? 'TBC'
-            : 'KSH ' + Number(p).toLocaleString('en-KE');
-    }
-
-    async function start() {
         if (
-            !configured ||
-            !window.supabase ||
-            typeof window.supabase.createClient !== 'function'
+            parsed.protocol === 'https:' ||
+            parsed.protocol === 'http:'
         ) {
-            $('setup').classList.remove('hidden');
-            $('login').classList.add('hidden');
-            $('app').classList.add('hidden');
-            return;
+            return parsed.href;
         }
+    } catch (error) {}
 
-        try {
-            db = window.supabase.createClient(
-                window.SUPABASE_URL,
-                window.SUPABASE_ANON_KEY
-            );
+    return '';
+}
 
-            const { data, error } = await db.auth.getSession();
+/* WHATSAPP EVENT SHARING */
+function shareEventWhatsApp(event) {
+    const eventDate = fmt(event.event_date);
 
-            if (error) throw error;
+    const eventLocation =
+        [event.venue, event.area]
+        .filter(Boolean)
+        .join(', ');
 
-            await sessionChanged(data.session);
+    const eventPrice =
+        event.price === null || event.price === undefined
+        ? 'Price to be confirmed'
+        : 'KSH ' + Number(event.price).toLocaleString('en-KE');
 
-            db.auth.onAuthStateChange((_event, session) => {
-                // Avoid starting overlapping session checks.
-                setTimeout(() => {
-                    sessionChanged(session);
-                }, 0);
-            });
+    const message = `🎉 ${event.title}
 
-        } catch (error) {
-            $('login').classList.remove('hidden');
-            msg(
-                $('loginmsg'),
-                'Could not initialize the application: ' + error.message,
-                'err'
-            );
+📅 Date: ${eventDate}
+📍 Location: ${eventLocation || 'To be announced'}
+💰 Price: ${eventPrice}
+
+${event.description || ''}
+
+Discover more events across Kenya on The Events Hub Kenya 🇰🇪:
+${window.location.href}
+
+Kenya's Home of Events.
+Discover. Attend. Experience.
+
+Share and invite your friends!`;
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+/* POPULATE ADDITIONAL LOCATIONS FROM DATABASE */
+function populateAreas() {
+    const otherAreas = document.getElementById('other-areas');
+
+    const countyOptions = Array.from(
+        document.querySelectorAll('#area option')
+    ).map(option => option.value);
+
+    const known = new Set(
+        countyOptions.map(v => v.toLowerCase())
+    );
+
+    const uniqueAreas = [...new Set(
+        events.map(e => e.area).filter(Boolean)
+    )];
+
+    uniqueAreas.sort((a,b) => a.localeCompare(b));
+
+    uniqueAreas.forEach(area => {
+        if (!known.has(area.toLowerCase())) {
+            const option = document.createElement('option');
+            option.value = area;
+            option.textContent = area;
+            otherAreas.appendChild(option);
         }
-    }
+    });
+}
 
-    async function sessionChanged(session) {
-        if (authCheckInProgress) return;
+/* EVENT DISPLAY */
+function draw() {
+    const q = document.getElementById('q').value.toLowerCase();
+    const a = document.getElementById('area').value;
+    const m = document.getElementById('month').value;
 
-        authCheckInProgress = true;
+    const list = events.filter(e => {
+        const searchable = [
+            e.title,
+            e.area,
+            e.venue,
+            e.category,
+            e.description
+        ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
 
-        try {
-            if (!session) {
-                $('login').classList.remove('hidden');
-                $('app').classList.add('hidden');
-                $('logout').classList.add('hidden');
-                return;
+        return searchable.includes(q) &&
+            (a === 'all' || e.area === a) &&
+            (!m || (e.event_date || '').startsWith(m));
+    });
+
+    grid.innerHTML = list.map(e => {
+        const eventLink = safeURL(e.event_url);
+        const posterURL = safeURL(e.image_url);
+
+        return `
+        <article class="card">
+
+            ${
+                posterURL
+                ? `<div class="poster">
+                     <img src="${esc(posterURL)}"
+                          alt="${esc(e.title)} poster"
+                          loading="lazy">
+                   </div>`
+                : `<div class="banner">
+                     🎉 <span class="tag">${esc(e.category || 'Event')}</span>
+                   </div>`
             }
 
-            const { data: admin, error } = await db
-                .from('admins')
-                .select('user_id')
-                .eq('user_id', session.user.id)
-                .maybeSingle();
+            <div class="body">
+                <h3>${esc(e.title)}</h3>
 
-            if (error || !admin) {
-                await db.auth.signOut();
+                <div class="meta">
+                    📍 ${esc(e.venue || 'Venue TBC')},
+                    ${esc(e.area || 'Location TBC')}
 
-                $('login').classList.remove('hidden');
-                $('app').classList.add('hidden');
-                $('logout').classList.add('hidden');
+                    <br>
 
-                msg(
-                    $('loginmsg'),
-                    'This account is not authorized as an administrator.',
-                    'err'
-                );
+                    📅 ${fmt(e.event_date)}
 
-                return;
-            }
+                    ${
+                        e.end_date && e.end_date !== e.event_date
+                        ? ' – ' + fmt(e.end_date)
+                        : ''
+                    }
 
-            $('login').classList.add('hidden');
-            $('app').classList.remove('hidden');
-            $('logout').classList.remove('hidden');
+                    <br>
 
-            await load();
+                    ${esc(e.description || '')}
+                </div>
 
-        } catch (error) {
-            $('login').classList.remove('hidden');
-            $('app').classList.add('hidden');
+                <div class="price">
+                    ${
+                        e.price === null || e.price === undefined
+                        ? 'Price to be confirmed'
+                        : 'KSH ' + Number(e.price).toLocaleString('en-KE')
+                    }
+                </div>
 
-            msg(
-                $('loginmsg'),
-                'Could not verify administrator access: ' + error.message,
-                'err'
-            );
+                ${
+                    eventLink
+                    ? `<p>
+                        <a href="${esc(eventLink)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                           🎟️ Event / Tickets
+                        </a>
+                       </p>`
+                    : ''
+                }
 
-        } finally {
-            authCheckInProgress = false;
-        }
-    }
-
-    $('loginform').onsubmit = async e => {
-        e.preventDefault();
-
-        const button = $('loginform').querySelector('button');
-        button.disabled = true;
-        button.textContent = 'Signing in...';
-
-        try {
-            const { error } = await db.auth.signInWithPassword({
-                email: $('email').value.trim(),
-                password: $('password').value
-            });
-
-            if (error) {
-                msg($('loginmsg'), error.message, 'err');
-            }
-
-        } catch (error) {
-            msg($('loginmsg'), error.message, 'err');
-
-        } finally {
-            button.disabled = false;
-            button.textContent = 'Sign in';
-        }
-    };
-
-    $('logout').onclick = async () => {
-        const { error } = await db.auth.signOut();
-
-        if (error) {
-            msg($('msg'), 'Sign out failed: ' + error.message, 'err');
-        }
-    };
-
-    async function load() {
-        const { data, error } = await db
-            .from('events')
-            .select('*')
-            .order('event_date');
-
-        if (error) {
-            msg($('msg'), error.message, 'err');
-            return;
-        }
-
-        events = data || [];
-        draw();
-    }
-
-    function draw() {
-        $('total').textContent = events.length;
-
-        $('pub').textContent = events.filter(
-            e => e.status === 'Published'
-        ).length;
-
-        $('draft').textContent = events.filter(
-            e => e.status === 'Draft'
-        ).length;
-
-        const q = $('search').value.trim().toLowerCase();
-
-        const list = events.filter(e =>
-            (
-                (e.title || '') + ' ' +
-                (e.area || '') + ' ' +
-                (e.venue || '')
-            ).toLowerCase().includes(q)
-        );
-
-        $('rows').innerHTML = list.map(e => `
-            <tr>
-                <td>
-                    <b>${esc(e.title)}</b>
-                    <div class="muted">
-                        ${esc(e.area)} · ${esc(e.category)}
-                    </div>
-                </td>
-
-                <td>${datefmt(e.event_date)}</td>
-
-                <td>
-                    <span class="pill ${e.status === 'Draft' ? 'draft' : ''}">
-                        ${esc(e.status)}
-                    </span>
-                </td>
-
-                <td>${pricefmt(e.price)}</td>
-
-                <td>
-                    <div class="actions">
-                        <button
-                            type="button"
-                            class="secondary"
-                            onclick="edit('${esc(e.id)}')"
-                        >Edit</button>
-
-                        <button
-                            type="button"
-                            class="danger"
-                            onclick="del('${esc(e.id)}')"
-                        >Delete</button>
-                    </div>
-                </td>
-            </tr>
-        `).join('') || `
-            <tr>
-                <td colspan="5">No events found.</td>
-            </tr>
+                <button
+                    type="button"
+                    class="whatsapp-share-btn"
+                    data-event-id="${esc(e.id)}">
+                    🟢 Share Event on WhatsApp
+                </button>
+            </div>
+        </article>
         `;
+    }).join('');
+
+    document.getElementById('empty').hidden = list.length > 0;
+}
+
+/* WHATSAPP EVENT BUTTON CLICK */
+grid.addEventListener('click', function(e) {
+    const button = e.target.closest('.whatsapp-share-btn');
+    if (!button) return;
+
+    const selectedEvent = events.find(
+        event => String(event.id) === button.dataset.eventId
+    );
+
+    if (selectedEvent) {
+        shareEventWhatsApp(selectedEvent);
+    }
+});
+
+/* FILTERS */
+['q','area','month'].forEach(id => {
+    document.getElementById(id).addEventListener(
+        id === 'q' ? 'input' : 'change',
+        draw
+    );
+});
+
+/* LOAD EVENTS FROM SUPABASE */
+async function start() {
+    if (
+        !window.SUPABASE_URL ||
+        !window.SUPABASE_ANON_KEY ||
+        String(window.SUPABASE_URL).includes('PASTE_') ||
+        String(window.SUPABASE_ANON_KEY).includes('PASTE_')
+    ) {
+        grid.innerHTML = `
+            <div class="empty">
+                Configure Supabase in config.js to load live events.
+            </div>
+        `;
+        return;
     }
 
-    $('search').oninput = draw;
+    db = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_ANON_KEY
+    );
 
-    function showPreview(url) {
-        if (url) {
-            $('imagepreview').src = url;
-            $('imagepreview').classList.remove('hidden');
-        } else {
-            $('imagepreview').removeAttribute('src');
-            $('imagepreview').classList.add('hidden');
-        }
+    /* FETCH PUBLISHED EVENTS, INCLUDING THEIR POSTER URL */
+    const {data,error} = await db
+        .from('events')
+        .select('id,title,category,area,venue,event_date,end_date,price,description,event_url,status,image_url')
+        .eq('status','Published')
+        .order('event_date');
+
+    if (error) {
+        grid.innerHTML = `
+            <div class="empty">
+                Could not load events. Check the Supabase setup.
+            </div>
+        `;
+        console.error(error);
+        return;
     }
 
-    $('eventimage').onchange = () => {
-        const file = $('eventimage').files[0];
+    events = data || [];
+    populateAreas();
+    draw();
 
-        if (!file) return;
+    /* CHECK CURRENT LOGIN */
+    const {data:sessionData,error:sessionError} =
+        await db.auth.getSession();
 
-        if (file.size > MAX_IMAGE_SIZE) {
-            msg(
-                $('msg'),
-                'Image is too large. Maximum allowed size is 5 MB.',
-                'err'
-            );
-
-            $('eventimage').value = '';
-            return;
-        }
-
-        const allowed = [
-            'image/jpeg',
-            'image/png',
-            'image/webp'
-        ];
-
-        if (!allowed.includes(file.type)) {
-            msg(
-                $('msg'),
-                'Please choose a JPG, PNG or WebP image.',
-                'err'
-            );
-
-            $('eventimage').value = '';
-            return;
-        }
-
-        showPreview(URL.createObjectURL(file));
-
-        $('imagehint').textContent =
-            'New image selected. It will upload when you save the event.';
-    };
-
-    function editor(e = null) {
-        $('eventform').reset();
-
-        $('id').value = e?.id || '';
-        $('formtitle').textContent = e ? 'Edit event' : 'Add event';
-
-        showPreview(e?.image_url || '');
-
-        $('imagehint').textContent = e?.image_url
-            ? 'Current event image. Choose another image to replace it.'
-            : 'No event image selected yet.';
-
-        if (e) {
-            $('title').value = e.title || '';
-            $('category').value = e.category || 'Music';
-            $('area').value = e.area || 'Kericho';
-            $('venue').value = e.venue || '';
-            $('date').value = e.event_date || '';
-            $('enddate').value = e.end_date || '';
-            $('price').value = e.price ?? '';
-            $('status').value = e.status || 'Draft';
-            $('description').value = e.description || '';
-            $('url').value = e.event_url || '';
-        }
-
-        $('editor').classList.remove('hidden');
-
-        $('editor').scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
+    if (!sessionError) {
+        updateUserDisplay(sessionData.session?.user || null);
     }
 
-    window.edit = id => {
-        const event = events.find(e => String(e.id) === String(id));
+    /* WATCH LOGIN CHANGES */
+    db.auth.onAuthStateChange((event,session) => {
+        updateUserDisplay(session?.user || null);
+    });
+}
 
-        if (event) editor(event);
-    };
+/* AUTHENTICATION */
+window.showAuth = function(mode) {
+    authMode = mode;
+    document.getElementById('auth-modal').style.display = 'flex';
+    updateAuthDisplay();
+};
 
-    $('add').onclick = () => editor();
+window.closeAuth = function() {
+    document.getElementById('auth-modal').style.display = 'none';
+};
 
-    $('close').onclick = $('cancel').onclick = () => {
-        $('editor').classList.add('hidden');
-    };
+window.switchAuth = function() {
+    authMode = authMode === 'login' ? 'signup' : 'login';
+    updateAuthDisplay();
+};
 
-    async function uploadEventImage(file, eventId) {
-        const allowed = [
-            'image/jpeg',
-            'image/png',
-            'image/webp'
-        ];
+function updateAuthDisplay() {
+    document.getElementById('auth-title').textContent =
+        authMode === 'login' ? 'Login' : 'Create Account';
 
-        if (!allowed.includes(file.type)) {
-            throw new Error('Unsupported image format.');
-        }
+    document.getElementById('auth-submit').textContent =
+        authMode === 'login' ? 'Login' : 'Sign Up';
 
-        if (file.size > MAX_IMAGE_SIZE) {
-            throw new Error('Image must not exceed 5 MB.');
-        }
+    document.getElementById('auth-switch-text').textContent =
+        authMode === 'login'
+        ? "Don't have an account?"
+        : "Already have an account?";
 
-        const extension = file.type === 'image/jpeg'
-            ? 'jpg'
-            : file.type === 'image/png'
-                ? 'png'
-                : 'webp';
+    document.getElementById('auth-switch').textContent =
+        authMode === 'login' ? 'Sign Up' : 'Login';
 
-        const randomPart = Math.random()
-            .toString(36)
-            .slice(2, 10);
+    document.getElementById('auth-message').textContent = '';
+}
 
-        const filePath =
-            eventId + '/' +
-            Date.now() + '-' +
-            randomPart + '.' +
-            extension;
-
-        const { error } = await db.storage
-            .from(IMAGE_BUCKET)
-            .upload(filePath, file, {
-                contentType: file.type,
-                upsert: false
-            });
-
-        if (error) throw error;
-
-        const { data } = db.storage
-            .from(IMAGE_BUCKET)
-            .getPublicUrl(filePath);
-
-        return data.publicUrl;
-    }
-
-    $('eventform').onsubmit = async e => {
+/* LOGIN AND SIGNUP */
+document.getElementById('auth-form').addEventListener(
+    'submit',
+    async function(e) {
         e.preventDefault();
 
-        const saveButton = $('savebutton');
+        if (!db) {
+            document.getElementById('auth-message').textContent =
+                'Supabase is not configured yet.';
+            return;
+        }
 
-        saveButton.disabled = true;
-        saveButton.textContent = 'Saving...';
+        const email =
+            document.getElementById('auth-email').value.trim();
+
+        const password =
+            document.getElementById('auth-password').value;
+
+        const message =
+            document.getElementById('auth-message');
+
+        const submitButton =
+            document.getElementById('auth-submit');
+
+        submitButton.disabled = true;
+        message.textContent = 'Please wait...';
 
         try {
-            const id = $('id').value;
-            const p = $('price').value;
-            const file = $('eventimage').files[0];
+            let result;
 
-            const data = {
-                title: $('title').value.trim(),
-                category: $('category').value,
-                area: $('area').value,
-                venue: $('venue').value.trim(),
-                event_date: $('date').value,
-                end_date: $('enddate').value || null,
-                price: p === '' ? null : Number(p),
-                status: $('status').value,
-                description: $('description').value.trim(),
-                event_url: $('url').value.trim(),
-                updated_at: new Date().toISOString()
-            };
+            if (authMode === 'signup') {
+                result = await db.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        emailRedirectTo:
+                            window.location.origin +
+                            window.location.pathname
+                    }
+                });
 
-            if (p !== '' && (!Number.isFinite(Number(p)) || Number(p) < 0)) {
-                throw new Error('Please enter a valid ticket price.');
-            }
+                if (result.error) throw result.error;
 
-            if (
-                data.end_date &&
-                data.end_date < data.event_date
-            ) {
-                throw new Error(
-                    'The end date cannot be earlier than the start date.'
-                );
-            }
-
-            if (file) {
-                if (file.size > MAX_IMAGE_SIZE) {
-                    throw new Error('Image must not exceed 5 MB.');
-                }
-
-                if (
-                    ![
-                        'image/jpeg',
-                        'image/png',
-                        'image/webp'
-                    ].includes(file.type)
-                ) {
-                    throw new Error(
-                        'Please choose a JPG, PNG or WebP image.'
-                    );
-                }
-            }
-
-            let eventId = id;
-
-            // Save the event first so a new event has an ID for its image folder.
-            if (id) {
-                const { error } = await db
-                    .from('events')
-                    .update(data)
-                    .eq('id', id);
-
-                if (error) throw error;
-
+                message.textContent =
+                    'Account created! Check your email and click the confirmation link before logging in.';
             } else {
-                const { data: created, error } = await db
-                    .from('events')
-                    .insert(data)
-                    .select('id')
-                    .single();
+                result = await db.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
 
-                if (error) throw error;
+                if (result.error) throw result.error;
 
-                eventId = created.id;
+                message.textContent = 'Login successful!';
+                setTimeout(window.closeAuth,1000);
             }
-
-            // Upload a new image only when one has been selected.
-            if (file) {
-                const imageUrl = await uploadEventImage(file, eventId);
-
-                const { error } = await db
-                    .from('events')
-                    .update({
-                        image_url: imageUrl,
-                        updated_at: new Date().toISOString()
-                    })
-                    .eq('id', eventId);
-
-                if (error) {
-                    throw new Error(
-                        'Event was saved, but its image URL could not be saved: ' +
-                        error.message
-                    );
-                }
-            }
-
-            $('editor').classList.add('hidden');
-
-            msg(
-                $('msg'),
-                file
-                    ? 'Event and image saved successfully.'
-                    : id
-                        ? 'Event updated successfully.'
-                        : 'Event added successfully.',
-                'ok'
-            );
-
-            await load();
-
-        } catch (error) {
-            msg(
-                $('msg'),
-                'Save failed: ' + error.message,
-                'err'
-            );
-
+        } catch(error) {
+            message.textContent = error.message;
         } finally {
-            saveButton.disabled = false;
-            saveButton.textContent = 'Save event';
+            submitButton.disabled = false;
         }
-    };
+    }
+);
 
-    window.del = async id => {
-        const event = events.find(
-            e => String(e.id) === String(id)
-        );
+/* USER DISPLAY */
+function updateUserDisplay(user) {
+    const authButtons =
+        document.getElementById('user-auth');
 
-        if (!event || !confirm('Delete ' + event.title + '?')) {
-            return;
-        }
+    const userInfo =
+        document.getElementById('user-info');
 
-        const { error } = await db
-            .from('events')
-            .delete()
-            .eq('id', id);
+    const userEmail =
+        document.getElementById('user-email');
 
-        if (error) {
-            msg($('msg'), error.message, 'err');
-            return;
-        }
+    if (user) {
+        authButtons.style.display = 'none';
+        userInfo.style.display = 'block';
+        userEmail.textContent = user.email;
+    } else {
+        authButtons.style.display = 'block';
+        userInfo.style.display = 'none';
+        userEmail.textContent = '';
+    }
+}
 
-        await load();
+/* LOGOUT */
+window.logoutUser = async function() {
+    if (!db) return;
 
-        msg($('msg'), 'Event deleted.', 'ok');
-    };
+    const {error} = await db.auth.signOut();
 
-    start();
+    if (error) {
+        alert(error.message);
+    }
+};
+
+/* START WEBSITE */
+start();
 </script>
 
 </body>
